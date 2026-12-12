@@ -147,24 +147,14 @@ export type ClubMark = "microsoft" | "icpc" | "axis"
 
 export interface ClubKit {
   mark: ClubMark
-  /** The floating member ID: card color and the wave across it. */
-  card: { base: string; accent: string }
+  /** What the member ID says, as printed on the real card. */
+  id: { role: string; day?: string; uni?: string; team?: string }
   shirt: {
     garment: "tee" | "hoodie"
     /** Cloth color. */
     fabric: string
-    /** Print color. */
-    ink: string
-    /** "patch" puts a small shield over the heart; "center" prints the mark big. */
-    front: "patch" | "center"
-    /** Text on the front print. */
-    print: string
-    /** Big name across the back; KMAL when left out. */
-    backName?: string
-    /** The line under the name on the back. */
-    back: string
-    /** Small print low on the back. */
-    backSmall?: string
+    /** A speckled heather knit, like a gray tee. */
+    heather?: boolean
   }
 }
 

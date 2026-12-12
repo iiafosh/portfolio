@@ -32,8 +32,8 @@ export const communities: Community[] = [
     strap: "#22c55e",
     kit: {
       mark: "microsoft",
-      card: { base: "#7a1626", accent: "#f97316" },
-      shirt: { garment: "tee", fabric: "#8e9196", ink: "#ffffff", front: "patch", print: "MCC HUE", back: "HEAD OF AI" },
+      id: { role: "Head AI" },
+      shirt: { garment: "tee", fabric: "#8d9095", heather: true },
     },
   },
   {
@@ -70,8 +70,8 @@ export const communities: Community[] = [
     ],
     kit: {
       mark: "icpc",
-      card: { base: "#4a2e22", accent: "#e7c9a0" },
-      shirt: { garment: "tee", fabric: "#1d2b5c", ink: "#f8fafc", front: "center", print: "ICPC HUE", back: "HEAD OF HR", backSmall: "TEAM 2MA · ECPC 2026" },
+      id: { role: "Contestant", day: "DAY: SEVEN 19/8", uni: "HUE", team: "2MA" },
+      shirt: { garment: "tee", fabric: "#8e1d36" },
     },
     strap: "#3b82f6",
   },
@@ -99,17 +99,8 @@ export const communities: Community[] = [
     strap: "#a855f7",
     kit: {
       mark: "axis",
-      card: { base: "#13203d", accent: "#d6a84a" },
-      shirt: {
-        garment: "hoodie",
-        fabric: "#1b2644",
-        ink: "#e8e4da",
-        front: "center",
-        print: "AXIS",
-        backName: "A.X.I.S",
-        back: "ELITE · KMAL",
-        backSmall: "HORUS UNIVERSITY · EGYPT",
-      },
+      id: { role: "AXIS Elite" },
+      shirt: { garment: "hoodie", fabric: "#1b2644" },
     },
   },
 ]

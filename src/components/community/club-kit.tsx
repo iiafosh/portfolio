@@ -9,49 +9,75 @@ import {
   useSpring,
   useTransform,
 } from "motion/react"
-import Image from "next/image"
-import { useRef, type KeyboardEvent, type PointerEvent } from "react"
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
 
-import { site } from "@/content/site"
-import type { ClubKit, ClubMark as ClubMarkName, Community } from "@/content/types"
+import type { ClubKit, ClubMark, Community } from "@/content/types"
 import { SPRING_MOUSE } from "@/lib/ease"
-import { Barcode } from "../barcode"
+import {
+  AxisHoodieBack,
+  AxisIdBack,
+  AxisIdFront,
+  EcpcIdFront,
+  EcpcShirtBack,
+  EcpcShirtFront,
+  ID_VIEWBOX,
+  MccIdFront,
+  MccShirtFront,
+} from "./club-art"
 
 // A club's kit, drawn in code: the member ID floating in the air, and the
-// club shirt as a 3D garment you can spin. Colors and marks come from the
-// club's entry in content/community.ts, so a new club needs no photos.
-
-/* ── Marks ──────────────────────────────────────────────────────────── */
-
-export function ClubMark({ mark, size = 24 }: { mark: ClubMarkName; size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      <MarkShape mark={mark} />
-    </svg>
-  )
-}
+// club shirt as a 3D garment you can spin. Both are redrawn from photos of
+// the real ones; the artwork itself lives in club-art.tsx.
 
 /* ── The floating ID ────────────────────────────────────────────────── */
 
 export function FloatingId({ community: c, kit }: { community: Community; kit: ClubKit }) {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
+  const [flipped, setFlipped] = useState(false)
   const rx = useMotionValue(0)
   const ry = useMotionValue(0)
   const srx = useSpring(rx, SPRING_MOUSE)
   const sry = useSpring(ry, SPRING_MOUSE)
+  const flip = useSpring(0, { stiffness: 120, damping: 16 })
+  const turn = useTransform(() => sry.get() + flip.get())
   const sheenX = useTransform(sry, [-16, 16], [0, 100])
   const sheenA = useTransform(sheenX, (x) => x - 30)
   const sheenB = useTransform(sheenX, (x) => x + 30)
-  const sheen = useMotionTemplate`linear-gradient(115deg, transparent ${sheenA}%, rgb(255 255 255 / 0.28) ${sheenX}%, transparent ${sheenB}%)`
+  const sheen = useMotionTemplate`linear-gradient(115deg, transparent ${sheenA}%, rgb(255 255 255 / 0.2) ${sheenX}%, transparent ${sheenB}%)`
+  const hasBack = kit.mark === "axis"
+  const viewBox = ID_VIEWBOX[kit.mark === "microsoft" ? "mcc" : kit.mark]
 
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     if (reduce || e.pointerType !== "mouse") return
     const r = ref.current?.getBoundingClientRect()
     if (!r) return
-    ry.set(((e.clientX - r.left) / r.width - 0.5) * 32)
-    rx.set((0.5 - (e.clientY - r.top) / r.height) * 24)
+    ry.set(((e.clientX - r.left) / r.width - 0.5) * 30)
+    rx.set((0.5 - (e.clientY - r.top) / r.height) * 22)
   }
+
+  const front =
+    kit.mark === "microsoft" ? (
+      <MccIdFront role={kit.id.role} />
+    ) : kit.mark === "icpc" ? (
+      <EcpcIdFront day={kit.id.day ?? ""} team={kit.id.team ?? ""} uni={kit.id.uni ?? "HUE"} />
+    ) : (
+      <AxisIdFront title={kit.id.role} />
+    )
+
+  const card = (
+    <motion.div className="kit-id" data-mark={kit.mark} style={{ rotateX: srx, rotateY: turn }}>
+      <svg className="kit-id-face" viewBox={viewBox} role="img" aria-label={`My ${c.badge} ID card`}>
+        {front}
+      </svg>
+      {hasBack ? (
+        <svg className="kit-id-face kit-id-back" viewBox={viewBox} role="img" aria-label={`The back of my ${c.badge} ID card`}>
+          <AxisIdBack />
+        </svg>
+      ) : null}
+      <motion.span className="kit-id-sheen" style={{ background: sheen }} aria-hidden="true" />
+    </motion.div>
+  )
 
   return (
     <div
@@ -62,32 +88,29 @@ export function FloatingId({ community: c, kit }: { community: Community; kit: C
         ry.set(0)
       }}
       className="kit-stage"
-      style={{ "--card": kit.card.base, "--card-accent": kit.card.accent } as React.CSSProperties}
     >
       <motion.div
         className="kit-float"
         animate={reduce ? undefined : { y: [0, -10, 0], rotateZ: [-1.5, 1.5, -1.5] }}
         transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
       >
-        <motion.div className="kit-id" style={{ rotateX: srx, rotateY: sry }}>
-          <span className="kit-id-slot" aria-hidden="true" />
-          <svg className="kit-id-wave" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 70 C40 40 80 110 130 72 S190 40 200 58 V120 H0Z" fill="var(--card-accent)" opacity="0.85" />
-            <path d="M0 88 C50 64 90 120 140 92 S190 70 200 80 V120 H0Z" fill="var(--card-accent)" opacity="0.45" />
-          </svg>
-          <div className="kit-id-head">
-            <ClubMark mark={kit.mark} size={18} />
-            <span>{c.badge}</span>
-          </div>
-          <div className="kit-id-photo">
-            <Image src={site.avatar} alt="" width={160} height={160} />
-          </div>
-          <p className="kit-id-name">{site.name}</p>
-          <p className="kit-id-role">{c.role.split(" · ")[0]}</p>
-          <p className="kit-id-since">{c.where.split(" · ")[0]}</p>
-          <Barcode code={`${c.slug.toUpperCase()}-${c.since.replace("-", "")}`} className="kit-id-barcode" />
-          <motion.span className="kit-id-sheen" style={{ background: sheen }} aria-hidden="true" />
-        </motion.div>
+        {hasBack ? (
+          <button
+            type="button"
+            className="kit-id-button"
+            aria-pressed={flipped}
+            aria-label={flipped ? "Show the front of the ID" : "Turn the ID over"}
+            onClick={() => {
+              const next = !flipped
+              setFlipped(next)
+              flip.set(next ? 180 : 0)
+            }}
+          >
+            {card}
+          </button>
+        ) : (
+          card
+        )}
       </motion.div>
       <motion.span
         className="kit-shadow"
@@ -95,6 +118,11 @@ export function FloatingId({ community: c, kit }: { community: Community; kit: C
         transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden="true"
       />
+      {hasBack ? (
+        <span className="kit-hint" aria-hidden="true">
+          Tap to flip
+        </span>
+      ) : null}
     </div>
   )
 }
@@ -163,7 +191,7 @@ export function Shirt3D({ community: c, kit }: { community: Community; kit: Club
       onPointerUp={onUp}
       onPointerCancel={onUp}
       onKeyDown={onKey}
-      style={{ "--fabric": s.fabric, "--ink": s.ink } as React.CSSProperties}
+      style={{ "--fabric": s.fabric } as React.CSSProperties}
     >
       <motion.div className="kit-shirt" style={{ rotateY, rotateX: -8 }}>
         {Array.from({ length: LAYERS }, (_, i) => {
@@ -218,6 +246,12 @@ function GarmentFace({ path, kit, side }: { path: string; kit: ClubKit; side: "f
         <clipPath id={`${id}-clip`}>
           <path d={path} />
         </clipPath>
+        {s.heather ? (
+          <filter id={`${id}-heather`} x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4" />
+            <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 -0.18" />
+          </filter>
+        ) : null}
       </defs>
 
       {/* the hood sits behind the body */}
@@ -232,6 +266,7 @@ function GarmentFace({ path, kit, side }: { path: string; kit: ClubKit; side: "f
       <path d={path} fill="var(--fabric)" />
 
       <g clipPath={`url(#${id}-clip)`}>
+        {s.heather ? <rect x="0" y="-22" width="200" height="240" filter={`url(#${id}-heather)`} opacity="0.35" /> : null}
         {/* folds */}
         <g fill="none" stroke="#000" strokeOpacity="0.14" strokeWidth="2" strokeLinecap="round">
           <path d="M58 150 Q64 176 56 204" />
@@ -258,9 +293,9 @@ function GarmentFace({ path, kit, side }: { path: string; kit: ClubKit; side: "f
       {hoodie && !back ? (
         <>
           <path d="M76 30 Q100 52 124 30 Q100 40 76 30Z" fill="#000" fillOpacity="0.45" />
-          <g stroke="var(--ink)" strokeOpacity="0.85" strokeWidth="2" strokeLinecap="round">
-            <path d="M90 44 Q88 66 90 86" fill="none" />
-            <path d="M110 44 Q112 66 110 86" fill="none" />
+          <g stroke="#e8e4da" strokeOpacity="0.85" strokeWidth="2" strokeLinecap="round" fill="none">
+            <path d="M90 44 Q88 66 90 86" />
+            <path d="M110 44 Q112 66 110 86" />
           </g>
           <path d="M60 150 L140 150 L150 196 L50 196Z" fill="none" stroke="#000" strokeOpacity="0.25" strokeWidth="1.5" />
         </>
@@ -276,101 +311,25 @@ function GarmentFace({ path, kit, side }: { path: string; kit: ClubKit; side: "f
 
       {hoodie && back ? (
         <g opacity="0.9">
-          <rect x="95" y="-14" width="3" height="90" fill="#6b8fd6" />
-          <rect x="102" y="-14" width="3" height="90" fill="#6b8fd6" />
+          <rect x="95" y="-15" width="3" height="31" fill="#6b8fd6" />
+          <rect x="102" y="-15" width="3" height="31" fill="#6b8fd6" />
         </g>
       ) : null}
 
-      {back ? <BackPrint kit={kit} hoodie={hoodie} /> : <FrontPrint kit={kit} hoodie={hoodie} />}
+      {back ? <BackArt mark={kit.mark} /> : <FrontArt mark={kit.mark} />}
     </>
   )
 }
 
-function FrontPrint({ kit, hoodie }: { kit: ClubKit; hoodie: boolean }) {
-  const s = kit.shirt
-  if (s.front === "patch") {
-    // a shield patch on the chest, over the heart
-    return (
-      <g transform="translate(116 62)">
-        <path d="M0 0 H34 V22 Q34 36 17 42 Q0 36 0 22Z" fill="#1e2b6b" stroke="#38bdf8" strokeWidth="2.5" />
-        <g transform="translate(9 6) scale(0.68)">
-          <MarkShape mark={kit.mark} />
-        </g>
-        <text x="17" y="33" textAnchor="middle" fontSize="5.5" fontWeight="700" fill="#fff" style={{ letterSpacing: "0.04em" }}>
-          {s.print}
-        </text>
-      </g>
-    )
-  }
-  return (
-    <g transform={`translate(100 ${hoodie ? 104 : 92})`}>
-      <g transform="translate(-14 -30) scale(1.17)">
-        <MarkShape mark={kit.mark} />
-      </g>
-      <text
-        y="14"
-        textAnchor="middle"
-        fontSize="13"
-        fontWeight="800"
-        fill="var(--ink)"
-        style={{ fontFamily: "var(--font-display)", letterSpacing: "0.12em" }}
-      >
-        {s.print}
-      </text>
-    </g>
-  )
+// Only the club's own marks go on the cloth, as on the real shirts.
+function FrontArt({ mark }: { mark: ClubMark }) {
+  if (mark === "microsoft") return <MccShirtFront />
+  if (mark === "icpc") return <EcpcShirtFront />
+  return null
 }
 
-function BackPrint({ kit, hoodie }: { kit: ClubKit; hoodie: boolean }) {
-  const s = kit.shirt
-  const top = hoodie ? 104 : 84
-  return (
-    <g fill="var(--ink)" textAnchor="middle" style={{ fontFamily: "var(--font-display)" }}>
-      {!hoodie ? (
-        <g transform="translate(93 38) scale(0.58)">
-          <MarkShape mark={kit.mark} />
-        </g>
-      ) : null}
-      <text x="100" y={top} fontSize="26" fontWeight="800" style={{ letterSpacing: "0.06em" }}>
-        {s.backName ?? "KMAL"}
-      </text>
-      <text x="100" y={top + 18} fontSize="9.5" fontWeight="700" opacity="0.9" style={{ letterSpacing: "0.22em" }}>
-        {s.back}
-      </text>
-      {s.backSmall ? (
-        <text x="100" y={top + 70} fontSize="6" fontWeight="600" opacity="0.7" style={{ letterSpacing: "0.24em" }}>
-          {s.backSmall}
-        </text>
-      ) : null}
-    </g>
-  )
-}
-
-// The mark as plain shapes, for drawing inside the garment's own SVG.
-function MarkShape({ mark }: { mark: ClubMarkName }) {
-  if (mark === "microsoft") {
-    return (
-      <>
-        <rect x="1" y="1" width="10.5" height="10.5" fill="#f25022" />
-        <rect x="12.5" y="1" width="10.5" height="10.5" fill="#7fba00" />
-        <rect x="1" y="12.5" width="10.5" height="10.5" fill="#00a4ef" />
-        <rect x="12.5" y="12.5" width="10.5" height="10.5" fill="#ffb900" />
-      </>
-    )
-  }
-  if (mark === "icpc") {
-    return (
-      <>
-        <rect x="2" y="12" width="5.5" height="10" rx="1" fill="#facc15" />
-        <rect x="9.25" y="6" width="5.5" height="16" rx="1" fill="#60a5fa" />
-        <rect x="16.5" y="2" width="5.5" height="20" rx="1" fill="#ef4444" />
-      </>
-    )
-  }
-  return (
-    <>
-      <path d="M12 1.5 22.5 12 12 22.5 1.5 12Z" fill="#d6a84a" />
-      <path d="M8 8l8 8M16 8l-8 8" stroke="#13203d" strokeWidth="2.4" strokeLinecap="round" />
-    </>
-  )
+function BackArt({ mark }: { mark: ClubMark }) {
+  if (mark === "icpc") return <EcpcShirtBack />
+  if (mark === "axis") return <AxisHoodieBack />
+  return null
 }
