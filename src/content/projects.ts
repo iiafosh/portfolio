@@ -113,6 +113,77 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "what-remains",
+    title: "What Remains",
+    tagline: "Fall from orbit onto five landmarks, each holding one sentence",
+    summary:
+      "A web experience on the real 3D Earth. Pick a country, plunge through the clouds and land on its best-known landmark, where one sentence is written in light onto the monument in that country's language.",
+    date: "2026-12",
+    period: "Dec 2026",
+    categories: ["Web"],
+    status: "Live on the web",
+    cover: {
+      src: "/media/what-remains-cover.jpg",
+      alt: "What Remains: the Earth seen from orbit",
+      width: 1200,
+      height: 630,
+    },
+    vignette: "portfolio",
+    role: "Solo",
+    stack: ["CesiumJS", "Google Photorealistic 3D Tiles", "JavaScript", "WebGL shaders", "Web Audio"],
+    highlights: [
+      "Five places: the Great Pyramid, the Colosseum, the Parthenon, the Matterhorn and Mount Fuji",
+      "One continuous flight from space through re-entry and the cloud layer down to the ground",
+      "The sentence is fitted to the real 3D surface and written line by line, right to left for Arabic",
+      "A soundscape for the fall, then real field recordings on the ground",
+    ],
+    links: [
+      { label: "Open it", href: "https://what-remains-ruddy.vercel.app/", kind: "live" },
+      { label: "Source on GitHub", href: "https://github.com/iiafosh/what-remains", kind: "repo" },
+    ],
+    story: [
+      {
+        title: "The idea",
+        body: [
+          "Everything changes, and some things stay. Each landmark carries the same thought in its own language, from \"وسط كل التغيير، فيه حاجات بتفضل\" on the pyramid to Japanese on Mount Fuji.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "competitor-market-intelligence",
+    title: "Competitor Market Intelligence",
+    tagline: "A pipeline that scrapes competitors and has AI analyse every product",
+    summary:
+      "An end-to-end Python pipeline that collects competitor products from three online catalogues, cleans them with pandas, benchmarks every price, and asks an OpenAI model for a structured analysis of each product.",
+    date: "2026-10",
+    period: "Oct 2026",
+    categories: ["AI"],
+    status: "Course capstone",
+    vignette: "chat",
+    role: "Solo",
+    stack: ["Python", "pandas", "Web scraping", "OpenAI API", "pytest"],
+    highlights: [
+      "62 products analysed out of 62, with no failures, for about two cents in total",
+      "Polite crawling with robots.txt, rate limits and retries: 76 requests and no errors",
+      "Strict JSON output from the model, checked again locally, with token and cost tracking",
+      "401 offline tests",
+    ],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/iiafosh/competitor-market-intelligence", kind: "repo" },
+    ],
+    story: [
+      {
+        title: "The brief",
+        body: [
+          "A capstone for data and web scraping plus the OpenAI API. The client was a made-up analytics firm whose analysts copied competitor prices by hand. The pipeline does it end to end and hands back a CSV, a full JSON report and a short written briefing.",
+        ],
+      },
+    ],
+  },
+  // TODO(Mostafa): FinScope, the PySide personal-finance app built with Basel and the ExAxis team.
+  // Needs the date, the team, your part (the data layer?), a link and a screenshot before it goes in.
+  {
     slug: "respark",
     title: "ReSpark",
     tagline: "Give tech a second life — e-waste on two fronts",
