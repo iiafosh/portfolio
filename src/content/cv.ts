@@ -62,11 +62,12 @@ export const cv = {
   projects: [
     {
       title: "Cozy 3D Fishing Game, Godot 4 + Blender",
-      link: { label: "fosh&fish", href: "https://github.com/iiafosh/fosh-and-fish" },
-      date: "Oct 2026",
+      link: { label: "fosh&fish", href: "https://foshfish.xyz" },
+      date: "Oct 2026 — now",
       bullets: [
         "Rebuilt the Virtual Fisher Discord bot as a full game: 20 fish, 21 rods, 17 boats, 8 baits and 7 biomes balanced against the bot's data; ships to Web, Windows, Linux and Android.",
         "Built a scripted Blender art pipeline, headless simulation tests for mechanics and balance, and an automated trailer pipeline; open source under MIT.",
+        "Live at version 1.1 with accounts, cloud saves, a leaderboard and a weekly Fishing Derby; named one of the best of 300 submissions in Loadout's AI Game Jam by its founder.",
       ],
     },
     {

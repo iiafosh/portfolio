@@ -73,7 +73,7 @@ export interface Project {
   story: StoryBlock[]
 }
 
-export type ResultKind = "place" | "qualified" | "finalist"
+export type ResultKind = "place" | "qualified" | "finalist" | "entry"
 
 export interface JourneyStep {
   label: string

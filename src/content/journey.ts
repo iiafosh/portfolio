@@ -3,6 +3,8 @@ import type { Milestone, Skill } from "./types"
 // The short journey on the home page (newest first) and the toolbox.
 
 export const milestones: Milestone[] = [
+  { date: "2026-12", label: "Dec 2026", title: "fosh&fish 1.1 out, live at foshfish.xyz", org: "game", href: "/projects?p=fosh-and-fish" },
+  { date: "2026-11", label: "Nov 2026", title: "One of the best of 300 in Loadout's AI Game Jam", org: "fosh&fish", href: "/hackathons#loadout-ai-game-jam" },
   { date: "2026-10", label: "Oct 2026", title: "Shipped fosh&fish 0.1 beta", org: "first game", href: "/projects?p=fosh-and-fish" },
   { date: "2026-09", label: "Sep 2026", title: "3rd place at Green Loop", org: "HUE", href: "/hackathons#green-loop" },
   { date: "2026-08", label: "Aug 2026", title: "#1 Horus team, ECPC qualifiers", org: "ICPC HUE", href: "/achievements?a=ecpc-2026" },

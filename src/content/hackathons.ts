@@ -5,6 +5,50 @@ import type { Hackathon } from "./types"
 
 export const hackathons: Hackathon[] = [
   {
+    slug: "loadout-ai-game-jam",
+    name: "Loadout AI Game Jam",
+    date: "2026-11-11",
+    dateLabel: "Nov 2026",
+    host: "Loadout",
+    location: "Online",
+    result: { kind: "entry", label: "One of the best of 300", stamp: "Standout" },
+    title: "fosh&fish — a cozy fishing game, made with AI",
+    summary:
+      "An online jam for games made with AI, with about 300 submissions. I entered fosh&fish, my first game, and Loadout's founder wrote that it was one of the best of them.",
+    project: "fosh-and-fish",
+    role: "Solo",
+    team: [],
+    journey: [
+      { label: "Submitted fosh&fish", state: "done" },
+      { label: "Winners announced · Nov 11", state: "done" },
+      { label: "Next jams · Dec 2026", state: "current" },
+    ],
+    facts: [
+      { label: "Entries", value: "~300" },
+      { label: "Engine", value: "Godot 4" },
+      { label: "Team", value: "Solo" },
+    ],
+    story: [
+      {
+        title: "Why I entered",
+        body: [
+          "fosh&fish was already built with a lot of help from AI, from the scripts to the art pipeline, so an AI game jam was a natural place to show it.",
+        ],
+      },
+      {
+        title: "What came of it",
+        body: [
+          "fosh&fish didn't place, but when the winners were announced Loadout's founder wrote to me personally: out of all 300 submissions, it was one of the best. That pushed me to keep going, and I'm entering more AI game jams in December.",
+        ],
+      },
+    ],
+    proofs: [
+      { label: "Play fosh&fish", href: "https://foshfish.xyz/play/", kind: "live" },
+      { label: "Source on GitHub", href: "https://github.com/iiafosh/fosh-and-fish", kind: "repo" },
+      { label: "loadout.xyz", href: "https://loadout.xyz", kind: "site" },
+    ],
+  },
+  {
     slug: "green-loop",
     name: "Green Loop",
     date: "2026-09-10",

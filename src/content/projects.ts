@@ -18,13 +18,13 @@ export const projects: Project[] = [
   {
     slug: "fosh-and-fish",
     title: "fosh&fish",
-    tagline: "My first game — a cozy fishing game in Godot 4",
+    tagline: "My first game — a cozy fishing game in Godot 4, live at foshfish.xyz",
     summary:
-      "A cozy top-down fishing game rebuilt from the Virtual Fisher Discord bot I was hooked on. Cast, catch, sell, upgrade your rod and boat, and travel through 7 biomes from the River to the Abyss.",
+      "A cozy top-down fishing game rebuilt from the Virtual Fisher Discord bot I was hooked on. Cast, catch, sell, upgrade your rod and boat, and travel through 7 biomes from the River to the Abyss — free in the browser and on Windows, Linux and Android.",
     date: "2026-10",
-    period: "Oct 2026",
+    period: "Oct 2026 — now",
     categories: ["Games"],
-    status: "0.1 beta · playable",
+    status: "1.1 · live at foshfish.xyz",
     size: "hero",
     featured: true,
     cover: {
@@ -55,15 +55,19 @@ export const projects: Project[] = [
     stack: ["Godot 4", "GDScript", "Blender", "Python", "AI-assisted dev"],
     highlights: [
       "20 fish, 21 rods, 17 boats, 8 baits and 7 biomes, balanced against the original bot's data",
-      "Ships to Web, Windows, Linux and Android from one Godot project",
+      "Ships to Web, Windows, Linux and Android from one Godot project, with its own site at foshfish.xyz",
+      "Accounts with cloud saves, a leaderboard and a weekly Fishing Derby",
+      "Named one of the best of 300 submissions by Loadout's founder (AI Game Jam, Nov 2026)",
       "Every sprite rendered through a scripted Blender pipeline",
       "Headless simulation tests for mechanics and balance, plus an automated trailer pipeline",
     ],
     links: [
-      { label: "Play in the browser", href: "https://iiafosh.github.io/fosh-and-fish/", kind: "live" },
+      { label: "Play in the browser", href: "https://foshfish.xyz/play/", kind: "live" },
+      { label: "foshfish.xyz", href: "https://foshfish.xyz", kind: "site" },
       { label: "Source on GitHub", href: "https://github.com/iiafosh/fosh-and-fish", kind: "repo" },
-      { label: "Download for Windows, Linux, Android", href: "https://github.com/iiafosh/fosh-and-fish/releases", kind: "download" },
+      { label: "Download for Windows, Linux, Android", href: "https://github.com/iiafosh/fosh-and-fish/releases/latest", kind: "download" },
     ],
+    hackathon: "loadout-ai-game-jam",
     story: [
       {
         title: "Why a fishing game?",
@@ -87,12 +91,23 @@ export const projects: Project[] = [
           "Honestly, I leaned on AI to write and tune the scripts. After some mutual suffering with it, the first version came to life.",
       },
       {
-        title: "What's in 0.1 beta",
+        title: "From 0.1 beta to 1.1",
+        body: [
+          "0.1 beta went out in October 2026 as a first public test. Updates now arrive inside the game, and the 1.0 line turned it from a test into a live game.",
+        ],
         list: [
-          "Chests, Gold / Emerald / Lava / Diamond fish, 8 charms and 5 pets",
-          "Shop, league upgrades, boosts and workers, daily and weekly quests",
-          "Prestige with its own shop, and a guided start for new players",
-          "Saves automatically — on desktop and in the browser",
+          "Shiny fish: only 3,000 of each species exist, numbered and handed out by the server",
+          "A live event every 10 minutes of play, and a boss fish to wear down",
+          "The weekly Fishing Derby, a leaderboard, and accounts with cloud saves",
+          "Seven outlaw fish to hunt across the biomes, each with their own gags",
+          "Idle play: auto-fish, a fleet of crews that fish while the game is closed, and daily rewards",
+          "FishTok, an in-game phone you can scroll beside the game while you keep fishing",
+        ],
+      },
+      {
+        title: "Loadout's AI Game Jam",
+        body: [
+          "I entered fosh&fish in Loadout's AI Game Jam, which drew about 300 submissions. When the winners were announced, Loadout's founder wrote to me that fosh&fish was one of the best of them.",
         ],
       },
     ],

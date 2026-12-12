@@ -7,7 +7,7 @@ import { site } from "@/content/site"
 
 export const metadata: Metadata = {
   title: "Hackathons",
-  description: `Hackathons ${site.name} has competed in: 3rd place at Green Loop with ReSpark and the Damietta Hackathon with an ESP32 smart medical watch.`,
+  description: `Hackathons ${site.name} has competed in: 3rd place at Green Loop with ReSpark, the Damietta Hackathon with an ESP32 smart medical watch, and Loadout's AI Game Jam with fosh&fish.`,
   alternates: { canonical: "/hackathons" },
 }
 
@@ -17,7 +17,7 @@ export default function HackathonsPage() {
     <div className="mx-auto w-full max-w-[var(--column)] px-6">
       <PageHeader eyebrow="Hackathons" title="Hackathons" count={hackathons.length} stamp={2}>
         <p>
-          {hackathons.length} hackathons in my first year of college — {podiums} on the podium. Each one shipped
+          {hackathons.length} hackathons and game jams so far — {podiums} on the podium. Each one shipped
           something real; the full story behind every build is one tap away.
         </p>
       </PageHeader>

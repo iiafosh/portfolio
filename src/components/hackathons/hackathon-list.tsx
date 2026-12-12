@@ -126,7 +126,13 @@ function Entry({
       </div>
 
       <p className="mt-5 text-sm text-muted-foreground">
-        With <People people={h.team} />
+        {h.team.length ? (
+          <>
+            With <People people={h.team} />
+          </>
+        ) : (
+          "Solo"
+        )}
       </p>
 
       <div className="mt-5 flex flex-wrap items-center gap-2.5">
@@ -166,7 +172,13 @@ function HackathonStory({ hackathon: h }: { hackathon: Hackathon }) {
       <Story blocks={h.story} />
       <SheetBlock title="Team">
         <p className="prose-copy">
-          <People people={h.team} /> — and me, on {h.role.toLowerCase()}.
+          {h.team.length ? (
+            <>
+              <People people={h.team} /> — and me, on {h.role.toLowerCase()}.
+            </>
+          ) : (
+            "Just me, on everything."
+          )}
         </p>
       </SheetBlock>
       <SheetBlock title="Proof">

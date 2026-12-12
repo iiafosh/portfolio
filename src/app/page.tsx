@@ -62,8 +62,9 @@ export default function HomePage() {
           solutions in <SkillChip skill={heroSkills.cpp} />.
         </p>
         <p>
-          Lately my first game <InlineLink href="/projects?p=fosh-and-fish">fosh&amp;fish</InlineLink> went live, my
-          team took <InlineLink href="/hackathons#green-loop">3rd at Green Loop</InlineLink> with ReSpark, and we
+          Lately my first game <InlineLink href="/projects?p=fosh-and-fish">fosh&amp;fish</InlineLink> reached 1.1
+          and was named <InlineLink href="/hackathons#loadout-ai-game-jam">one of the best of 300</InlineLink> in
+          Loadout&apos;s AI Game Jam, my team took <InlineLink href="/hackathons#green-loop">3rd at Green Loop</InlineLink> with ReSpark, and we
           were the <InlineLink href="/achievements?a=ecpc-2026">#1 Horus team</InlineLink> in the ECPC
           qualifiers.
         </p>
