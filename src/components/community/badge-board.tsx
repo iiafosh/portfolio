@@ -9,10 +9,10 @@ import {
   useTransform,
 } from "motion/react"
 import Image from "next/image"
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react"
 
 import { site } from "@/content/site"
-import type { Community } from "@/content/types"
+import type { Community, MediaImage } from "@/content/types"
 import { replaceSearchParam, useSearchParam } from "@/lib/hooks"
 import { SPRING_SWING } from "@/lib/ease"
 import { sounds } from "@/lib/sound"
@@ -219,14 +219,27 @@ function Lanyard({
 function Details({ community: c }: { community: Community }) {
   return (
     <article>
-      <p className="text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
-        {c.kind} · {c.where}
-      </p>
-      <h2 className="mt-3 font-display font-bold tracking-[-0.045em] text-[2rem] leading-none text-foreground sm:text-[2.5rem]">{c.name}</h2>
-      <p className="mt-3 text-[0.9375rem] text-foreground">
-        {c.role} <span className="text-muted-foreground">· {c.sinceLabel}</span>
-      </p>
-      <p className="prose-copy mt-4 max-w-[36rem]">{c.description}</p>
+      {/* The kit: community, title, ID and T-shirt, read at a glance. */}
+      <div className="grid grid-cols-2 gap-3">
+        <KitCell label="Community">
+          <h2 className="font-display font-bold tracking-[-0.04em] text-[1.375rem] leading-[1.05] text-foreground sm:text-[1.75rem]">
+            {c.name}
+          </h2>
+          <p className="mt-2 text-[13px] text-muted-foreground">
+            {c.kind} · {c.where}
+          </p>
+        </KitCell>
+        <KitCell label="Title">
+          <p className="font-display font-bold tracking-[-0.03em] text-[1.25rem] leading-[1.1] text-foreground sm:text-[1.5rem]">
+            {c.role}
+          </p>
+          <p className="mt-2 text-[13px] text-muted-foreground">{c.sinceLabel}</p>
+        </KitCell>
+        {c.id ? <KitPhoto label="ID" image={c.id} /> : null}
+        {c.shirt ? <KitPhoto label={c.shirt.label ?? "T-shirt"} image={c.shirt} /> : null}
+      </div>
+
+      <p className="prose-copy mt-8 max-w-[36rem]">{c.description}</p>
 
       {c.stats?.length ? <SpecPlate className="mt-6" items={c.stats} /> : null}
 
@@ -251,7 +264,7 @@ function Details({ community: c }: { community: Community }) {
       </div>
 
       {c.photos?.length ? (
-        <div className="mt-6 grid grid-cols-2 gap-3">
+        <div className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-4">
           {c.photos.map((photo) => (
             <figure key={photo.src} className="overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--border)]">
               <Image
@@ -259,7 +272,7 @@ function Details({ community: c }: { community: Community }) {
                 alt={photo.alt}
                 width={photo.width ?? 800}
                 height={photo.height ?? 800}
-                sizes="(min-width: 768px) 18rem, 50vw"
+                sizes="(min-width: 768px) 10rem, 33vw"
                 className="h-full w-full object-cover"
                 style={{ objectPosition: photo.position ?? "50% 50%" }}
               />
@@ -270,5 +283,31 @@ function Details({ community: c }: { community: Community }) {
 
       <ProofLinks links={c.links} className="mt-6 flex flex-wrap gap-x-5 gap-y-2" />
     </article>
+  )
+}
+
+function KitCell({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border)] sm:p-5">
+      <span className="mb-3 text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase">{label}</span>
+      {children}
+    </div>
+  )
+}
+
+function KitPhoto({ label, image }: { label: string; image: MediaImage }) {
+  return (
+    <figure className="flex flex-col rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border)] sm:p-5">
+      <figcaption className="mb-3 text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase">{label}</figcaption>
+      <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-[color-mix(in_oklab,var(--foreground)_4%,transparent)]">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          sizes="(min-width: 768px) 18rem, 45vw"
+          className="object-contain p-2"
+        />
+      </div>
+    </figure>
   )
 }

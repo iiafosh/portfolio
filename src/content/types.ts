@@ -139,7 +139,11 @@ export interface Community {
   links: ContentLink[]
   /** Lanyard strap color. */
   strap: string
-  /** Photos shown under the club's card, e.g. the member ID and the club t-shirt. */
+  /** The member ID or badge, shown in the card's ID slot. */
+  id?: MediaImage
+  /** The club shirt, shown in the card's T-shirt slot. */
+  shirt?: MediaImage & { label?: string }
+  /** Any other photos, shown small under the card. */
   photos?: MediaImage[]
 }
 

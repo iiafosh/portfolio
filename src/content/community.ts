@@ -30,10 +30,8 @@ export const communities: Community[] = [
     tags: ["Generative AI", "Prompt engineering", "Python", "Ollama", "Teaching"],
     links: [],
     strap: "#22c55e",
-    photos: [
-      { src: "/media/mcc-hue-id.webp", alt: "My Microsoft Campus Club HUE badge, Head AI", width: 800, height: 1184 },
-      { src: "/media/mcc-hue-shirt.webp", alt: "The team T-shirt the club gave out", width: 800, height: 800 },
-    ],
+    id: { src: "/media/mcc-hue-id.webp", alt: "My Microsoft Campus Club HUE badge, Head AI", width: 800, height: 1184 },
+    shirt: { src: "/media/mcc-hue-shirt.webp", alt: "The team T-shirt the club gave out", width: 800, height: 800 },
   },
   {
     slug: "icpc-hue",
@@ -67,9 +65,7 @@ export const communities: Community[] = [
       { label: "icpchue.com", href: "https://icpchue.com", kind: "site" },
       { label: "Committee & contestant", href: "/media/certificates/icpc-hue.webp", kind: "certificate" },
     ],
-    photos: [
-      { src: "/media/ecpc-badge.webp", alt: "My ECPC 2026 contestant badge, team 2MA, Horus University", width: 800, height: 1140 },
-    ],
+    id: { src: "/media/ecpc-badge.webp", alt: "My ECPC 2026 contestant badge, team 2MA, Horus University", width: 800, height: 1140 },
     strap: "#3b82f6",
   },
   {
@@ -94,10 +90,10 @@ export const communities: Community[] = [
       { label: "Team appreciation", href: "/media/certificates/axis-appreciation.webp", kind: "certificate" },
     ],
     strap: "#a855f7",
+    id: { src: "/media/axis-id.webp", alt: "My AXIS Elite card", width: 800, height: 1276 },
+    shirt: { src: "/media/axis-hoodie.webp", alt: "The AXIS hoodie design, back: A.X.I.S, Horus University Egypt", width: 800, height: 883, label: "Hoodie" },
     photos: [
-      { src: "/media/axis-id.webp", alt: "My AXIS Elite card", width: 800, height: 1276 },
       { src: "/media/axis-card-back.webp", alt: "The back of the AXIS card: Artificial X-factor Intelligence Solutions", width: 800, height: 1283 },
-      { src: "/media/axis-hoodie.webp", alt: "The AXIS hoodie design, back: A.X.I.S, Horus University Egypt", width: 800, height: 883 },
     ],
   },
 ]
