@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import type { CSSProperties } from "react"
 
 import type { Certificate, CertificateKind } from "@/content/types"
 import { ArrowNE } from "../icons"
@@ -22,7 +23,7 @@ export function CertificateWall({ items }: { items: Certificate[] }) {
           key={c.slug}
           id={`cert-${c.slug}`}
           className="enter scroll-mt-24"
-          style={{ "--enter-delay": `${80 + i * 40}ms` } as React.CSSProperties}
+          style={{ "--enter-delay": `${80 + i * 40}ms` } as CSSProperties}
         >
           <a
             href={c.image.src}
