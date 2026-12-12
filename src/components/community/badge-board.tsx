@@ -63,7 +63,7 @@ export function BadgeBoard({ items }: { items: Community[] }) {
           role="tablist"
           aria-label="Clubs and communities"
           onKeyDown={onKey}
-          className="no-scrollbar flex justify-center gap-6 overflow-x-auto px-6 pb-10 sm:gap-12"
+          className="no-scrollbar flex justify-center-safe gap-6 overflow-x-auto px-6 pb-10 sm:gap-10"
         >
           {items.map((c, i) => (
             <Lanyard

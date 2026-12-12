@@ -225,7 +225,7 @@ function GarmentFace({ path, kit, side }: { path: string; kit: ClubKit; side: "f
         back ? (
           <path d="M62 30 Q56 -10 100 -16 Q144 -10 138 30 Q136 72 100 80 Q64 72 62 30Z" fill="var(--fabric)" />
         ) : (
-          <path d="M64 32 Q58 -8 100 -14 Q142 -8 136 32 Q100 50 64 32Z" fill="var(--fabric)" style={{ filter: "brightness(0.7)" }} />
+          <path d="M64 32 Q60 2 100 -4 Q140 2 136 32 Q100 50 64 32Z" fill="var(--fabric)" style={{ filter: "brightness(0.7)" }} />
         )
       ) : null}
 
