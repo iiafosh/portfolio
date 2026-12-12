@@ -4,7 +4,7 @@ import type { Community } from "./types"
 
 export const communities: Community[] = [
   {
-    // TODO(afosh): confirm when you became AI Head, and add the photos.
+    // TODO(afosh): confirm when you became AI Head, and add the t-shirt photo.
     slug: "mcc-hue",
     name: "Microsoft Campus Club – HUE",
     badge: "MCC HUE",
@@ -30,12 +30,10 @@ export const communities: Community[] = [
     tags: ["Generative AI", "Prompt engineering", "Python", "Ollama", "Teaching"],
     links: [],
     strap: "#22c55e",
-    // Photos arrive Dec 12. Save them as public/media/mcc-hue-id.webp and
-    // public/media/mcc-hue-tshirt.webp, then uncomment:
-    // photos: [
-    //   { src: "/media/mcc-hue-id.webp", alt: "My MCC HUE AI Head ID card", width: 800, height: 1000 },
-    //   { src: "/media/mcc-hue-tshirt.webp", alt: "The MCC HUE club t-shirt", width: 800, height: 1000 },
-    // ],
+    photos: [
+      { src: "/media/mcc-hue-id.webp", alt: "My Microsoft Campus Club HUE badge, Head AI", width: 800, height: 1133 },
+      // TODO: add the t-shirt photo as /media/mcc-hue-tshirt.webp when it arrives.
+    ],
   },
   {
     slug: "icpc-hue",
@@ -64,6 +62,9 @@ export const communities: Community[] = [
     },
     tags: ["C++", "Algorithms", "Problem solving"],
     links: [{ label: "icpchue.com", href: "https://icpchue.com", kind: "site" }],
+    photos: [
+      { src: "/media/ecpc-badge.webp", alt: "My ECPC 2026 contestant badge, team 2MA, Horus University", width: 800, height: 1135 },
+    ],
     strap: "#3b82f6",
   },
   {
