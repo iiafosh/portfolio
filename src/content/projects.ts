@@ -151,6 +151,72 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "bataa",
+    title: "bataa",
+    tagline: "An AI mentor you learn by doing with — 1st at GENOVATE",
+    summary:
+      "A 3D duck on your desktop that teaches tools like Blender and Godot step by step, plus a five-minutes-a-day mobile app for learning to code. It won first place in GENOVATE's EdTech track.",
+    date: "2026-11",
+    period: "Nov 2026",
+    categories: ["AI", "Web", "Apps"],
+    status: "1st place · GENOVATE",
+    vignette: "chat",
+    role: "Web app and the assistant in the mobile app",
+    team: [
+      { name: "Abdelrahman Mohsen" },
+      { name: "Yousef Mohamed Salah", href: "https://yust.dev" },
+    ],
+    stack: ["React", "Vite", "Lenis"],
+    highlights: [
+      "First place and 46,000 EGP in GENOVATE's EdTech track",
+      "Landing page with interactive How Bataa Works tabs and demos",
+      "The full 15-slide pitch deck, browsable and downloadable on the site",
+      "Four mobile app screens with a direct APK download",
+    ],
+    links: [
+      { label: "bataa.app", href: "https://bataa.app", kind: "live" },
+      { label: "My post", href: site.posts, kind: "post" },
+    ],
+    hackathon: "genovate-2026",
+    story: [
+      {
+        title: "My part",
+        body: [
+          "Abdelrahman built the desktop app and pitched, Yousef built the mobile app and the brand, and I built the web app at bataa.app and the assistant in the mobile app.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "finscope",
+    title: "FinScope",
+    tagline: "A budget app that warns you before you overspend",
+    summary:
+      "A desktop app that stores and analyses your monthly budget. You set a budget for each category, like groceries, bills and transport, and it compares every new purchase with your usual spending.",
+    date: "2026-11",
+    period: "Nov 2026 — now",
+    categories: ["Apps"],
+    status: "Early version · AXIS HUE",
+    vignette: "numlab",
+    role: "Budget analysis and the database",
+    team: [{ name: "Ibrahim Kaml" }, { name: "Ahmed Ayman" }],
+    stack: ["Python", "PySide", "Database"],
+    highlights: [
+      "A monthly budget for each spending category",
+      "Flags a purchase that is well above what you usually spend",
+      "Built with the AXIS HUE team at the Faculty of AI",
+    ],
+    links: [{ label: "My post", href: site.posts, kind: "post" }],
+    story: [
+      {
+        title: "Why",
+        body: [
+          "Every student has bought the fancy fries and then found nothing left for the ride home. FinScope is our answer. It's still in testing and the look will change a lot. My part was the budget analysis and connecting it to the database.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "competitor-market-intelligence",
     title: "Competitor Market Intelligence",
     tagline: "A pipeline that scrapes competitors and has AI analyse every product",
@@ -181,8 +247,6 @@ export const projects: Project[] = [
       },
     ],
   },
-  // TODO(Mostafa): FinScope, the PySide personal-finance app built with Basel and the ExAxis team.
-  // Needs the date, the team, your part (the data layer?), a link and a screenshot before it goes in.
   {
     slug: "respark",
     title: "ReSpark",

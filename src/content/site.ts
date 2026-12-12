@@ -29,18 +29,18 @@ export const site = {
     github: { label: "GitHub", handle: "iiafosh", href: "https://github.com/iiafosh" },
     linkedin: {
       label: "LinkedIn",
-      handle: "mostafa-kamal",
-      href: "https://www.linkedin.com/in/mostafa-kmal-3731453a9/",
+      handle: "mostafakmal",
+      href: "https://www.linkedin.com/in/mostafakmal/",
     },
   },
   /** LinkedIn activity feed — the source for every story on this site. */
-  posts: "https://www.linkedin.com/in/mostafa-kmal-3731453a9/recent-activity/all/",
+  posts: "https://www.linkedin.com/in/mostafakmal/recent-activity/all/",
   repo: "https://github.com/iiafosh/portfolio",
   /** The pet that lives in the dock. */
   pet: { name: "Rimuru" },
   /** "What I do" on the home page. The headline above stays the student line. */
   roles: [
-    { title: "AI Head", where: "MCC HUE", line: "Planning and teaching the club's AI Engineering season" },
+    { title: "AI Head", where: "Microsoft Campus Club", line: "Planning and teaching the club's AI Engineering season" },
     { title: "Game developer", where: "fosh&fish", line: "My own Godot 4 game, live at foshfish.xyz" },
     { title: "AI designer", where: "Independent", line: "Art, covers and visuals made with AI tools" },
     { title: "Member of Technical Staff", where: "AXIS", line: "Building apps with the AXIS team" },

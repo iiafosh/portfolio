@@ -4,9 +4,9 @@ import type { Community } from "./types"
 
 export const communities: Community[] = [
   {
-    // TODO(afosh): confirm the club's full name, when you became AI Head, and the photos.
+    // TODO(afosh): confirm when you became AI Head, and add the photos.
     slug: "mcc-hue",
-    name: "MCC HUE",
+    name: "Microsoft Campus Club – HUE",
     badge: "MCC HUE",
     kind: "Student club",
     role: "AI Head",
@@ -17,6 +17,7 @@ export const communities: Community[] = [
       "As AI Head I plan and build the club's AI Engineering season: five sessions that take members from how chatbots work to shipping their own AI app, with no machine-learning background needed.",
     highlights: [
       "Five 3-hour sessions: How AI Chatbots Work, Prompt Engineering, Using AI in Python, Building an AI App, and Smart Search",
+      "The season opened in December 2026 with How AI Chatbots Work",
       "Members build a Study Buddy app across the season and show it at Demo Day",
       "Made the decks, shared speaker and pitch templates, a run sheet and a speaker kit with tested reference code",
       "Made a step-by-step Ollama setup video in English and Arabic so every member can run a model on their own laptop",

@@ -64,7 +64,7 @@ export default function HomePage() {
         <p>
           Lately my first game <InlineLink href="/projects?p=fosh-and-fish">fosh&amp;fish</InlineLink> reached 1.1
           and was named <InlineLink href="/hackathons#loadout-ai-game-jam">one of the best of 300</InlineLink> in
-          Loadout&apos;s AI Game Jam, my team took <InlineLink href="/hackathons#green-loop">3rd at Green Loop</InlineLink> with ReSpark, and we
+          Loadout&apos;s AI Game Jam, my team won <InlineLink href="/hackathons#genovate-2026">1st place at GENOVATE</InlineLink> with bataa.app, we took <InlineLink href="/hackathons#green-loop">3rd at Green Loop</InlineLink> with ReSpark, and we
           were the <InlineLink href="/achievements?a=ecpc-2026">#1 Horus team</InlineLink> in the ECPC
           qualifiers.
         </p>

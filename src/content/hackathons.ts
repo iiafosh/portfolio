@@ -5,6 +5,58 @@ import type { Hackathon } from "./types"
 
 export const hackathons: Hackathon[] = [
   {
+    slug: "genovate-2026",
+    name: "GENOVATE Hackathon",
+    date: "2026-11-26",
+    dateLabel: "Nov 26, 2026",
+    host: "Creativa Innovation Hub Alexandria",
+    location: "Alexandria, Egypt",
+    result: { kind: "place", place: 1, label: "1st Place · EdTech", stamp: "1st · EdTech" },
+    title: "bataa — an AI mentor you learn by doing with",
+    summary:
+      "A month of sessions, mentoring and tasks at Creativa Alexandria, ending in a demo day. Our team won first place in the EdTech track with bataa.app and a prize of 46,000 EGP.",
+    project: "bataa",
+    role: "Web app and the assistant in the mobile app",
+    team: [
+      { name: "Abdelrahman Mohsen" },
+      { name: "Yousef Mohamed Salah", href: "https://yust.dev" },
+    ],
+    journey: [
+      { label: "Idea accepted · Oct 31", state: "done" },
+      { label: "A month of sessions and mentoring", state: "done" },
+      { label: "Demo day · 1st in EdTech", state: "done" },
+    ],
+    facts: [
+      { label: "Result", value: "1st · EdTech" },
+      { label: "Prize", value: "46,000 EGP" },
+      { label: "Team", value: "3" },
+    ],
+    story: [
+      {
+        title: "What bataa is",
+        body: [
+          "A desktop app, a mobile app and a landing page. On desktop, a 3D duck lives on your screen and teaches hands-on tools like Blender, Godot, Unity and Premiere: it points at what to click, checks each step and replays it if you get stuck. The mobile app is like Duolingo for programmers, five minutes a day with an AI tutor inside.",
+        ],
+      },
+      {
+        title: "My part",
+        body: [
+          "I built the landing page at bataa.app in React and Vite with Lenis smooth scrolling: the How Bataa Works tabs and demos, the full 15-slide pitch deck you can browse and download, the learning paths, and four screens of the mobile app with a direct APK download.",
+        ],
+      },
+      {
+        title: "The month",
+        body: [
+          "Tiring, stressful and nonstop, and all of it was worth it the moment we won. It was a hard and fun month that showed me how Yousef and Abdelrahman hold up under pressure.",
+        ],
+      },
+    ],
+    proofs: [
+      { label: "bataa.app", href: "https://bataa.app", kind: "live" },
+      { label: "My post", href: site.posts, kind: "post" },
+    ],
+  },
+  {
     slug: "loadout-ai-game-jam",
     name: "Loadout AI Game Jam",
     date: "2026-11-11",
@@ -154,43 +206,6 @@ export const hackathons: Hackathon[] = [
  * Waiting for details: move an entry into `hackathons` above once it's filled in
  * and its photos are in public/media/. Nothing here is shown on the site.
  */
-export const draftHackathons: Hackathon[] = [
-  {
-    // From the acceptance mail (Oct 31): Creativa Innovation Hub Alexandria,
-    // Nov 2 to 26, 2026, sessions online, final demo day in person in Alexandria.
-    // TODO(afosh): project name, track, team, your part, result, photos, your LinkedIn post.
-    slug: "genovate-2026",
-    name: "GENOVATE Hackathon",
-    date: "2026-11-26",
-    dateLabel: "Nov 2026",
-    host: "Creativa Innovation Hub Alexandria",
-    location: "Alexandria, Egypt",
-    result: { kind: "qualified", label: "Accepted", stamp: "Accepted" }, // TODO: real result
-    title: "TODO — project name and one line",
-    summary:
-      "A month-long hackathon for Edu-Tech and Health-Tech ideas, from ideation and design thinking to an MVP, a financial plan and a final pitch. TODO: what we built.",
-    role: "TODO",
-    team: [], // TODO: teammates
-    journey: [
-      { label: "Idea accepted · Oct 31", state: "done" },
-      { label: "12 online sessions · Nov 2–19", state: "done" },
-      { label: "Demo day · Alexandria", state: "pending" }, // TODO
-    ],
-    facts: [
-      { label: "Length", value: "4 weeks" },
-      { label: "Team", value: "TODO" },
-      { label: "Result", value: "TODO" },
-    ],
-    story: [
-      { title: "TODO — the idea", body: ["TODO"] },
-      { title: "TODO — demo day", body: ["TODO"] },
-    ],
-    proofs: [
-      // { label: "My post", href: "TODO: your LinkedIn post link", kind: "post" },
-    ],
-  },
-]
-
 export function getHackathon(slug: string | null | undefined) {
   return hackathons.find((h) => h.slug === slug)
 }

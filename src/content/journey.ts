@@ -4,6 +4,7 @@ import type { Milestone, Skill } from "./types"
 
 export const milestones: Milestone[] = [
   { date: "2026-12", label: "Dec 2026", title: "fosh&fish 1.1 out, live at foshfish.xyz", org: "game", href: "/projects?p=fosh-and-fish" },
+  { date: "2026-11", label: "Nov 2026", title: "1st place at GENOVATE with bataa.app", org: "EdTech track", href: "/hackathons#genovate-2026" },
   { date: "2026-11", label: "Nov 2026", title: "One of the best of 300 in Loadout's AI Game Jam", org: "fosh&fish", href: "/hackathons#loadout-ai-game-jam" },
   { date: "2026-10", label: "Oct 2026", title: "Shipped fosh&fish 0.1 beta", org: "first game", href: "/projects?p=fosh-and-fish" },
   { date: "2026-09", label: "Sep 2026", title: "3rd place at Green Loop", org: "HUE", href: "/hackathons#green-loop" },

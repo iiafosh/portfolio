@@ -7,7 +7,7 @@ import { site } from "@/content/site"
 
 export const metadata: Metadata = {
   title: "Hackathons",
-  description: `Hackathons ${site.name} has competed in: 3rd place at Green Loop with ReSpark, the Damietta Hackathon with an ESP32 smart medical watch, and Loadout's AI Game Jam with fosh&fish.`,
+  description: `Hackathons ${site.name} has competed in: 1st place at GENOVATE with bataa.app, 3rd place at Green Loop with ReSpark, the Damietta Hackathon with an ESP32 smart medical watch, and Loadout's AI Game Jam with fosh&fish.`,
   alternates: { canonical: "/hackathons" },
 }
 
