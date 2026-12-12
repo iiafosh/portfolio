@@ -114,15 +114,15 @@ export const cv = {
   ],
   community: [
     {
-      lead: "Competitive Programmer,",
+      lead: "Head of HR and Contestant,",
       link: { label: "ICPC HUE", href: "https://icpchue.com" },
       text: " — training with the community's 16 teams on algorithms and data structures; team ranked #1 at Horus in the ECPC 2026 qualifications.",
       date: "Jan 2026 – Present",
     },
     {
-      lead: "Member of Technical Staff, AXIS",
-      text: " — technical member of the student club at the Faculty of Artificial Intelligence, Horus University.",
-      date: "Dec 2025 – Present",
+      lead: "AXIS Elite, AXIS",
+      text: " — technical staff of the student club at the Faculty of Artificial Intelligence, Horus University; built the budget analysis and database for FinScope.",
+      date: "Dec 2025 – Dec 2026",
     },
   ] satisfies CvBullet[],
 }

@@ -52,7 +52,6 @@ export const site = {
     { title: "Game developer", where: "fosh&fish", line: "My own Godot 4 game, live at foshfish.xyz" },
     { title: "AI designer", where: "Independent", line: "Art, covers and visuals made with AI tools" },
     { title: "Head of HR", where: "ICPC HUE", line: "Organizing committee and contestant, team 2MA at ECPC 2026" },
-    { title: "Member of Technical Staff", where: "AXIS", line: "AXIS Elite, building FinScope with the AXIS HUE team" },
     // TODO(Mostafa): mentor role, once you say where, what program and since when.
   ],
 } as const
