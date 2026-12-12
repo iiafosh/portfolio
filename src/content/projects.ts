@@ -93,12 +93,12 @@ export const projects: Project[] = [
       {
         title: "From 0.1 beta to 1.1",
         body: [
-          "0.1 beta went out in October 2026 as a first public test. Updates now arrive inside the game, and the 1.0 line turned it from a test into a live game.",
+          "0.1 beta went out in October 2026 as a first public test. A week later, because of the feedback players sent, 0.5 let you sail the boat yourself between biomes and added FishTok, the Reel it in! mini-game, cloud saves, a leaderboard, a whole new look and updates that arrive inside the game. The 1.0 line then turned it into a live game:",
         ],
         list: [
           "Shiny fish: only 3,000 of each species exist, numbered and handed out by the server",
           "A live event every 10 minutes of play, and a boss fish to wear down",
-          "The weekly Fishing Derby, a leaderboard, and accounts with cloud saves",
+          "The weekly Fishing Derby with its own board",
           "Seven outlaw fish to hunt across the biomes, each with their own gags",
           "Idle play: auto-fish, a fleet of crews that fish while the game is closed, and daily rewards",
           "FishTok, an in-game phone you can scroll beside the game while you keep fishing",

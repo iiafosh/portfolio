@@ -150,6 +150,47 @@ export const hackathons: Hackathon[] = [
   },
 ]
 
+/**
+ * Waiting for details: move an entry into `hackathons` above once it's filled in
+ * and its photos are in public/media/. Nothing here is shown on the site.
+ */
+export const draftHackathons: Hackathon[] = [
+  {
+    // From the acceptance mail (Oct 31): Creativa Innovation Hub Alexandria,
+    // Nov 2 to 26, 2026, sessions online, final demo day in person in Alexandria.
+    // TODO(afosh): project name, track, team, your part, result, photos, your LinkedIn post.
+    slug: "genovate-2026",
+    name: "GENOVATE Hackathon",
+    date: "2026-11-26",
+    dateLabel: "Nov 2026",
+    host: "Creativa Innovation Hub Alexandria",
+    location: "Alexandria, Egypt",
+    result: { kind: "qualified", label: "Accepted", stamp: "Accepted" }, // TODO: real result
+    title: "TODO — project name and one line",
+    summary:
+      "A month-long hackathon for Edu-Tech and Health-Tech ideas, from ideation and design thinking to an MVP, a financial plan and a final pitch. TODO: what we built.",
+    role: "TODO",
+    team: [], // TODO: teammates
+    journey: [
+      { label: "Idea accepted · Oct 31", state: "done" },
+      { label: "12 online sessions · Nov 2–19", state: "done" },
+      { label: "Demo day · Alexandria", state: "pending" }, // TODO
+    ],
+    facts: [
+      { label: "Length", value: "4 weeks" },
+      { label: "Team", value: "TODO" },
+      { label: "Result", value: "TODO" },
+    ],
+    story: [
+      { title: "TODO — the idea", body: ["TODO"] },
+      { title: "TODO — demo day", body: ["TODO"] },
+    ],
+    proofs: [
+      // { label: "My post", href: "TODO: your LinkedIn post link", kind: "post" },
+    ],
+  },
+]
+
 export function getHackathon(slug: string | null | undefined) {
   return hackathons.find((h) => h.slug === slug)
 }

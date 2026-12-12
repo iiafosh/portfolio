@@ -139,6 +139,8 @@ export interface Community {
   links: ContentLink[]
   /** Lanyard strap color. */
   strap: string
+  /** Photos shown under the club's card, e.g. the member ID and the club t-shirt. */
+  photos?: MediaImage[]
 }
 
 export interface Milestone {

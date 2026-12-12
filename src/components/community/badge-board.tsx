@@ -250,6 +250,24 @@ function Details({ community: c }: { community: Community }) {
         ))}
       </div>
 
+      {c.photos?.length ? (
+        <div className="mt-6 grid grid-cols-2 gap-3">
+          {c.photos.map((photo) => (
+            <figure key={photo.src} className="overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--border)]">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width ?? 800}
+                height={photo.height ?? 800}
+                sizes="(min-width: 768px) 18rem, 50vw"
+                className="h-full w-full object-cover"
+                style={{ objectPosition: photo.position ?? "50% 50%" }}
+              />
+            </figure>
+          ))}
+        </div>
+      ) : null}
+
       <ProofLinks links={c.links} className="mt-6 flex flex-wrap gap-x-5 gap-y-2" />
     </article>
   )

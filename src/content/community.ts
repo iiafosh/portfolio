@@ -4,6 +4,39 @@ import type { Community } from "./types"
 
 export const communities: Community[] = [
   {
+    // TODO(afosh): confirm the club's full name, when you became AI Head, and the photos.
+    slug: "mcc-hue",
+    name: "MCC HUE",
+    badge: "MCC HUE",
+    kind: "Student club",
+    role: "AI Head",
+    since: "2026-11",
+    sinceLabel: "2026–27 season — now",
+    where: "Horus University",
+    description:
+      "As AI Head I plan and build the club's AI Engineering season: five sessions that take members from how chatbots work to shipping their own AI app, with no machine-learning background needed.",
+    highlights: [
+      "Five 3-hour sessions: How AI Chatbots Work, Prompt Engineering, Using AI in Python, Building an AI App, and Smart Search",
+      "Members build a Study Buddy app across the season and show it at Demo Day",
+      "Made the decks, shared speaker and pitch templates, a run sheet and a speaker kit with tested reference code",
+      "Made a step-by-step Ollama setup video in English and Arabic so every member can run a model on their own laptop",
+    ],
+    stats: [
+      { label: "Sessions", value: "5" },
+      { label: "Each", value: "3 h" },
+      { label: "Languages", value: "EN · AR" },
+    ],
+    tags: ["Generative AI", "Prompt engineering", "Python", "Ollama", "Teaching"],
+    links: [],
+    strap: "#22c55e",
+    // Photos arrive Dec 12. Save them as public/media/mcc-hue-id.webp and
+    // public/media/mcc-hue-tshirt.webp, then uncomment:
+    // photos: [
+    //   { src: "/media/mcc-hue-id.webp", alt: "My MCC HUE AI Head ID card", width: 800, height: 1000 },
+    //   { src: "/media/mcc-hue-tshirt.webp", alt: "The MCC HUE club t-shirt", width: 800, height: 1000 },
+    // ],
+  },
+  {
     slug: "icpc-hue",
     name: "ICPC HUE",
     badge: "ICPC HUE",
@@ -49,5 +82,11 @@ export const communities: Community[] = [
     tags: ["Python", "Teamwork"],
     links: [],
     strap: "#a855f7",
+    // Photos arrive Dec 12. Save them as public/media/axis-id.webp and
+    // public/media/axis-tshirt.webp, then uncomment:
+    // photos: [
+    //   { src: "/media/axis-id.webp", alt: "My AXIS technical staff ID card", width: 800, height: 1000 },
+    //   { src: "/media/axis-tshirt.webp", alt: "The AXIS club t-shirt", width: 800, height: 1000 },
+    // ],
   },
 ]
