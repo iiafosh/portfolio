@@ -139,12 +139,33 @@ export interface Community {
   links: ContentLink[]
   /** Lanyard strap color. */
   strap: string
-  /** The member ID or badge, shown in the card's ID slot. */
-  id?: MediaImage
-  /** The club shirt, shown in the card's T-shirt slot. */
-  shirt?: MediaImage & { label?: string }
-  /** Any other photos, shown small under the card. */
-  photos?: MediaImage[]
+  /** The club's ID and shirt, drawn in code on the card. */
+  kit?: ClubKit
+}
+
+export type ClubMark = "microsoft" | "icpc" | "axis"
+
+export interface ClubKit {
+  mark: ClubMark
+  /** The floating member ID: card color and the wave across it. */
+  card: { base: string; accent: string }
+  shirt: {
+    garment: "tee" | "hoodie"
+    /** Cloth color. */
+    fabric: string
+    /** Print color. */
+    ink: string
+    /** "patch" puts a small shield over the heart; "center" prints the mark big. */
+    front: "patch" | "center"
+    /** Text on the front print. */
+    print: string
+    /** Big name across the back; KMAL when left out. */
+    backName?: string
+    /** The line under the name on the back. */
+    back: string
+    /** Small print low on the back. */
+    backSmall?: string
+  }
 }
 
 export interface Milestone {

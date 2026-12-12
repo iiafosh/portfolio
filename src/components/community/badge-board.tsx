@@ -12,7 +12,7 @@ import Image from "next/image"
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react"
 
 import { site } from "@/content/site"
-import type { Community, MediaImage } from "@/content/types"
+import type { Community } from "@/content/types"
 import { replaceSearchParam, useSearchParam } from "@/lib/hooks"
 import { SPRING_SWING } from "@/lib/ease"
 import { sounds } from "@/lib/sound"
@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils"
 import { Barcode } from "../barcode"
 import { People, SpecPlate } from "../marks"
 import { ProofLinks } from "../story"
+import { FloatingId, Shirt3D } from "./club-kit"
 
 // Clubs as conference badges on lanyards. Grab one and it swings from its
 // strap (a spring pendulum — the same physics family as the slime); tap it
@@ -235,8 +236,16 @@ function Details({ community: c }: { community: Community }) {
           </p>
           <p className="mt-2 text-[13px] text-muted-foreground">{c.sinceLabel}</p>
         </KitCell>
-        {c.id ? <KitPhoto label="ID" image={c.id} /> : null}
-        {c.shirt ? <KitPhoto label={c.shirt.label ?? "T-shirt"} image={c.shirt} /> : null}
+        {c.kit ? (
+          <>
+            <KitCell label="ID" bare>
+              <FloatingId community={c} kit={c.kit} />
+            </KitCell>
+            <KitCell label={c.kit.shirt.garment === "hoodie" ? "Hoodie" : "T-shirt"} bare>
+              <Shirt3D community={c} kit={c.kit} />
+            </KitCell>
+          </>
+        ) : null}
       </div>
 
       <p className="prose-copy mt-8 max-w-[36rem]">{c.description}</p>
@@ -263,51 +272,18 @@ function Details({ community: c }: { community: Community }) {
         ))}
       </div>
 
-      {c.photos?.length ? (
-        <div className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-4">
-          {c.photos.map((photo) => (
-            <figure key={photo.src} className="overflow-hidden rounded-xl shadow-[inset_0_0_0_1px_var(--border)]">
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width ?? 800}
-                height={photo.height ?? 800}
-                sizes="(min-width: 768px) 10rem, 33vw"
-                className="h-full w-full object-cover"
-                style={{ objectPosition: photo.position ?? "50% 50%" }}
-              />
-            </figure>
-          ))}
-        </div>
-      ) : null}
-
       <ProofLinks links={c.links} className="mt-6 flex flex-wrap gap-x-5 gap-y-2" />
     </article>
   )
 }
 
-function KitCell({ label, children }: { label: string; children: ReactNode }) {
+function KitCell({ label, bare, children }: { label: string; bare?: boolean; children: ReactNode }) {
   return (
-    <div className="flex flex-col rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border)] sm:p-5">
-      <span className="mb-3 text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase">{label}</span>
+    <div className={cn("flex flex-col rounded-xl shadow-[inset_0_0_0_1px_var(--border)]", bare ? "pt-4 sm:pt-5" : "p-4 sm:p-5")}>
+      <span className={cn("mb-3 text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase", bare && "px-4 sm:px-5")}>
+        {label}
+      </span>
       {children}
     </div>
-  )
-}
-
-function KitPhoto({ label, image }: { label: string; image: MediaImage }) {
-  return (
-    <figure className="flex flex-col rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--border)] sm:p-5">
-      <figcaption className="mb-3 text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase">{label}</figcaption>
-      <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-[color-mix(in_oklab,var(--foreground)_4%,transparent)]">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes="(min-width: 768px) 18rem, 45vw"
-          className="object-contain p-2"
-        />
-      </div>
-    </figure>
   )
 }

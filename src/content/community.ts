@@ -30,8 +30,11 @@ export const communities: Community[] = [
     tags: ["Generative AI", "Prompt engineering", "Python", "Ollama", "Teaching"],
     links: [],
     strap: "#22c55e",
-    id: { src: "/media/mcc-hue-id.webp", alt: "My Microsoft Campus Club HUE badge, Head AI", width: 800, height: 1184 },
-    shirt: { src: "/media/mcc-hue-shirt.webp", alt: "The team T-shirt the club gave out", width: 800, height: 800 },
+    kit: {
+      mark: "microsoft",
+      card: { base: "#7a1626", accent: "#f97316" },
+      shirt: { garment: "tee", fabric: "#8e9196", ink: "#ffffff", front: "patch", print: "MCC HUE", back: "HEAD OF AI" },
+    },
   },
   {
     slug: "icpc-hue",
@@ -65,7 +68,11 @@ export const communities: Community[] = [
       { label: "icpchue.com", href: "https://icpchue.com", kind: "site" },
       { label: "Committee & contestant", href: "/media/certificates/icpc-hue.webp", kind: "certificate" },
     ],
-    id: { src: "/media/ecpc-badge.webp", alt: "My ECPC 2026 contestant badge, team 2MA, Horus University", width: 800, height: 1140 },
+    kit: {
+      mark: "icpc",
+      card: { base: "#4a2e22", accent: "#e7c9a0" },
+      shirt: { garment: "tee", fabric: "#1d2b5c", ink: "#f8fafc", front: "center", print: "ICPC HUE", back: "HEAD OF HR", backSmall: "TEAM 2MA · ECPC 2026" },
+    },
     strap: "#3b82f6",
   },
   {
@@ -90,10 +97,19 @@ export const communities: Community[] = [
       { label: "Team appreciation", href: "/media/certificates/axis-appreciation.webp", kind: "certificate" },
     ],
     strap: "#a855f7",
-    id: { src: "/media/axis-id.webp", alt: "My AXIS Elite card", width: 800, height: 1276 },
-    shirt: { src: "/media/axis-hoodie.webp", alt: "The AXIS hoodie design, back: A.X.I.S, Horus University Egypt", width: 800, height: 883, label: "Hoodie" },
-    photos: [
-      { src: "/media/axis-card-back.webp", alt: "The back of the AXIS card: Artificial X-factor Intelligence Solutions", width: 800, height: 1283 },
-    ],
+    kit: {
+      mark: "axis",
+      card: { base: "#13203d", accent: "#d6a84a" },
+      shirt: {
+        garment: "hoodie",
+        fabric: "#1b2644",
+        ink: "#e8e4da",
+        front: "center",
+        print: "AXIS",
+        backName: "A.X.I.S",
+        back: "ELITE · KMAL",
+        backSmall: "HORUS UNIVERSITY · EGYPT",
+      },
+    },
   },
 ]
