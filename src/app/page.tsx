@@ -82,14 +82,30 @@ export default function HomePage() {
       </div>
 
       <section className="mt-16">
-        <SectionTag index={1} className="enter" style={delay(200)}>
+        <SectionTag index={1} className="enter" style={delay(180)}>
+          What I do
+        </SectionTag>
+        <ul className="enter mt-5 divide-y divide-border border-y border-border" style={delay(190)}>
+          {site.roles.map((r) => (
+            <li key={r.title} className="flex flex-col gap-0.5 py-3 sm:flex-row sm:items-baseline sm:gap-4">
+              <span className="shrink-0 font-medium text-foreground sm:w-56">
+                {r.title} <span className="font-normal text-muted-foreground">· {r.where}</span>
+              </span>
+              <span className="text-[0.9375rem] text-muted-foreground">{r.line}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-16">
+        <SectionTag index={2} className="enter" style={delay(200)}>
           Journey
         </SectionTag>
         <Journey items={milestones.slice(0, 6)} start={220} />
       </section>
 
       <section className="mt-16">
-        <SectionTag index={2} className="enter" style={delay(260)}>
+        <SectionTag index={3} className="enter" style={delay(260)}>
           Toolbox
         </SectionTag>
         <Toolbox groups={toolbox} />

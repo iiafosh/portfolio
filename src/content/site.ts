@@ -38,6 +38,14 @@ export const site = {
   repo: "https://github.com/iiafosh/portfolio",
   /** The pet that lives in the dock. */
   pet: { name: "Rimuru" },
+  /** "What I do" on the home page. The headline above stays the student line. */
+  roles: [
+    { title: "AI Head", where: "MCC HUE", line: "Planning and teaching the club's AI Engineering season" },
+    { title: "Game developer", where: "fosh&fish", line: "My own Godot 4 game, live at foshfish.xyz" },
+    { title: "AI designer", where: "Independent", line: "Art, covers and visuals made with AI tools" },
+    { title: "Member of Technical Staff", where: "AXIS", line: "Building apps with the AXIS team" },
+    // TODO(Mostafa): mentor role, once you say where, what program and since when.
+  ],
 } as const
 
 export type Site = typeof site
