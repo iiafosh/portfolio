@@ -198,7 +198,10 @@ export const hackathons: Hackathon[] = [
         ],
       },
     ],
-    proofs: [{ label: "My post", href: site.posts, kind: "post" }],
+    proofs: [
+      { label: "My post", href: site.posts, kind: "post" },
+      { label: "Final stage", href: "/media/certificates/damietta-ai-hackathon.webp", kind: "certificate" },
+    ],
   },
 ]
 

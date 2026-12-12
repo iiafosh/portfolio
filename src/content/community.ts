@@ -4,17 +4,17 @@ import type { Community } from "./types"
 
 export const communities: Community[] = [
   {
-    // TODO(afosh): confirm when you became AI Head, and add the t-shirt photo.
+    // TODO(afosh): confirm when you became Head of AI.
     slug: "mcc-hue",
     name: "Microsoft Campus Club – HUE",
     badge: "MCC HUE",
     kind: "Student club",
-    role: "AI Head",
+    role: "Head of AI",
     since: "2026-11",
     sinceLabel: "2026–27 season — now",
     where: "Horus University",
     description:
-      "As AI Head I plan and build the club's AI Engineering season: five sessions that take members from how chatbots work to shipping their own AI app, with no machine-learning background needed.",
+      "As Head of AI I plan and build the club's AI Engineering season: five sessions that take members from how chatbots work to shipping their own AI app, with no machine-learning background needed.",
     highlights: [
       "Five 3-hour sessions: How AI Chatbots Work, Prompt Engineering, Using AI in Python, Building an AI App, and Smart Search",
       "The season opened in December 2026 with How AI Chatbots Work",
@@ -32,7 +32,7 @@ export const communities: Community[] = [
     strap: "#22c55e",
     photos: [
       { src: "/media/mcc-hue-id.webp", alt: "My Microsoft Campus Club HUE badge, Head AI", width: 800, height: 1133 },
-      // TODO: add the t-shirt photo as /media/mcc-hue-tshirt.webp when it arrives.
+      { src: "/media/mcc-hue-shirt.webp", alt: "The team T-shirt the club gave out", width: 800, height: 800 },
     ],
   },
   {
@@ -40,13 +40,15 @@ export const communities: Community[] = [
     name: "ICPC HUE",
     badge: "ICPC HUE",
     kind: "Competitive programming community",
-    role: "Competitive programmer",
+    role: "Head of HR · Contestant",
     since: "2026-01",
     sinceLabel: "Jan 2026 — now",
     where: "Horus University",
     description:
       "One day I was sitting in college doing nothing much when I stumbled on a community called ICPC HUE. I had no idea what ICPC even was — so I joined to find out. Eight months later the community had grown to 16 teams, and we went to the ECPC qualifications together.",
     highlights: [
+      "Head of HR in the ICPC HUE community",
+      "Organizing committee and contestant (team 2MA) for the ECPC 2026 qualifications",
       "Training on algorithms and data structures for ICPC-style contests",
       "My team ranked #1 at Horus in the ECPC 2026 qualifications",
       "Hoping to qualify next year with the community",
@@ -61,7 +63,10 @@ export const communities: Community[] = [
       list: [{ name: "Fatma Magdy" }, { name: "Asem Gado" }, { name: "Raafat M. Elmenayar" }, { name: "Sara Lotfy" }],
     },
     tags: ["C++", "Algorithms", "Problem solving"],
-    links: [{ label: "icpchue.com", href: "https://icpchue.com", kind: "site" }],
+    links: [
+      { label: "icpchue.com", href: "https://icpchue.com", kind: "site" },
+      { label: "Committee & contestant", href: "/media/certificates/icpc-hue.webp", kind: "certificate" },
+    ],
     photos: [
       { src: "/media/ecpc-badge.webp", alt: "My ECPC 2026 contestant badge, team 2MA, Horus University", width: 800, height: 1135 },
     ],
@@ -84,11 +89,15 @@ export const communities: Community[] = [
       "Built the budget analysis and database for FinScope with the AXIS HUE team",
     ],
     tags: ["Python", "Teamwork"],
-    links: [],
+    links: [
+      { label: "Intro to AI workshop", href: "/media/certificates/axis-intro-ai.webp", kind: "certificate" },
+      { label: "Team appreciation", href: "/media/certificates/axis-appreciation.webp", kind: "certificate" },
+    ],
     strap: "#a855f7",
     photos: [
       { src: "/media/axis-id.webp", alt: "My AXIS Elite card", width: 800, height: 1276 },
       { src: "/media/axis-card-back.webp", alt: "The back of the AXIS card: Artificial X-factor Intelligence Solutions", width: 800, height: 1283 },
+      { src: "/media/axis-hoodie.webp", alt: "The AXIS hoodie design, back: A.X.I.S, Horus University Egypt", width: 800, height: 883 },
     ],
   },
 ]

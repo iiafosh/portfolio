@@ -14,6 +14,17 @@ import { site } from "@/content/site"
 export default function HomePage() {
   return (
     <div className="mx-auto w-full max-w-[var(--column)] px-6">
+      <figure className="enter mb-10 overflow-hidden rounded-2xl shadow-[0_0_0_1px_var(--border),var(--shadow-medium)]">
+        <Image
+          src={site.cover.src}
+          alt={site.cover.alt}
+          width={site.cover.width}
+          height={site.cover.height}
+          priority
+          sizes="(min-width: 768px) 40rem, 100vw"
+          className="h-auto w-full"
+        />
+      </figure>
       <header className="flex flex-col-reverse gap-8 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
         <div className="min-w-0 flex-1">
           <p className="enter text-[0.9375rem] text-muted-foreground">

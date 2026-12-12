@@ -1,7 +1,7 @@
 // The content model. Every page renders from these arrays — add an item to a
 // file in src/content and it shows up in its own tab, never on a longer home page.
 
-export type LinkKind = "live" | "repo" | "download" | "post" | "news" | "video" | "site"
+export type LinkKind = "live" | "repo" | "download" | "post" | "news" | "video" | "site" | "certificate"
 
 export interface ContentLink {
   label: string
@@ -155,4 +155,22 @@ export interface Skill {
   name: string
   icon: string
   href?: string
+}
+
+export type CertificateKind = "appreciation" | "completion" | "attendance" | "achievement"
+
+/** One certificate on the wall: the scan or photo, what it was for, and where it ties in. */
+export interface Certificate {
+  slug: string
+  /** What it was for, in plain words. */
+  title: string
+  kind: CertificateKind
+  issuer: string
+  /** YYYY-MM for sorting; left out when the certificate carries no date. */
+  date?: string
+  dateLabel?: string
+  line: string
+  image: MediaImage & { width: number; height: number }
+  /** Pages on this site the certificate belongs to. */
+  related?: { label: string; href: string }[]
 }

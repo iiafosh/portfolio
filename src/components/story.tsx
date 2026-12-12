@@ -37,6 +37,7 @@ const KIND_LABEL: Record<NonNullable<ContentLink["kind"]>, string> = {
   news: "Press",
   video: "Video",
   site: "Site",
+  certificate: "Cert",
 }
 
 /** yust.dev's proof links: small mono rows with an external mark. */

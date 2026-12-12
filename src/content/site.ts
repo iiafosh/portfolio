@@ -25,6 +25,14 @@ export const site = {
   email: "mk1440165@gmail.com",
   availability: "Open to internships & freelance",
   avatar: "/media/avatar.webp",
+  // The banner across the top of the home page (1600×560). To swap it, point src
+  // at another file: /media/cover-hue.webp is the Horus University folder version.
+  cover: {
+    src: "/media/cover.webp",
+    alt: "Mostafa Kmal — AI & Informatics (Robotics) at Horus University: 1st place at GENOVATE, Head of AI at Microsoft Campus Club, fosh&fish 1.1, #1 at Horus in ECPC 2026",
+    width: 1600,
+    height: 560,
+  },
   socials: {
     github: { label: "GitHub", handle: "iiafosh", href: "https://github.com/iiafosh" },
     linkedin: {
@@ -40,9 +48,10 @@ export const site = {
   pet: { name: "Rimuru" },
   /** "What I do" on the home page. The headline above stays the student line. */
   roles: [
-    { title: "AI Head", where: "Microsoft Campus Club", line: "Planning and teaching the club's AI Engineering season" },
+    { title: "Head of AI", where: "Microsoft Campus Club", line: "Planning and teaching the club's AI Engineering season" },
     { title: "Game developer", where: "fosh&fish", line: "My own Godot 4 game, live at foshfish.xyz" },
     { title: "AI designer", where: "Independent", line: "Art, covers and visuals made with AI tools" },
+    { title: "Head of HR", where: "ICPC HUE", line: "Organizing committee and contestant, team 2MA at ECPC 2026" },
     { title: "Member of Technical Staff", where: "AXIS", line: "AXIS Elite, building FinScope with the AXIS HUE team" },
     // TODO(Mostafa): mentor role, once you say where, what program and since when.
   ],

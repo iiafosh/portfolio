@@ -53,6 +53,7 @@ export const achievements: Achievement[] = [
     proofs: [
       { label: "My post", href: site.posts, kind: "post" },
       { label: "ICPC HUE", href: "https://icpchue.com", kind: "site" },
+      { label: "ICPC HUE certificate", href: "/media/certificates/icpc-hue.webp", kind: "certificate" },
     ],
   },
   {
@@ -79,6 +80,9 @@ export const achievements: Achievement[] = [
       { name: "Noha Kamal" },
     ],
     related: { hackathon: "damietta-hackathon", project: "smart-medical-watch" },
-    proofs: [{ label: "My post", href: site.posts, kind: "post" }],
+    proofs: [
+      { label: "My post", href: site.posts, kind: "post" },
+      { label: "Final stage", href: "/media/certificates/damietta-ai-hackathon.webp", kind: "certificate" },
+    ],
   },
 ]
