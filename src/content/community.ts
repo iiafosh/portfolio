@@ -77,18 +77,18 @@ export const communities: Community[] = [
     sinceLabel: "Dec 2025 — now",
     where: "Horus University · hybrid",
     description:
-      "Technical member of AXIS, one of the student clubs at the Faculty of Artificial Intelligence at Horus University.",
+      "Technical member of AXIS (Artificial X-factor Intelligence Solutions), one of the student clubs at the Faculty of Artificial Intelligence at Horus University.",
     highlights: [
       "On the technical staff since my first semester",
+      "Named AXIS Elite",
+      "Built the budget analysis and database for FinScope with the AXIS HUE team",
     ],
     tags: ["Python", "Teamwork"],
     links: [],
     strap: "#a855f7",
-    // Photos arrive Dec 12. Save them as public/media/axis-id.webp and
-    // public/media/axis-tshirt.webp, then uncomment:
-    // photos: [
-    //   { src: "/media/axis-id.webp", alt: "My AXIS technical staff ID card", width: 800, height: 1000 },
-    //   { src: "/media/axis-tshirt.webp", alt: "The AXIS club t-shirt", width: 800, height: 1000 },
-    // ],
+    photos: [
+      { src: "/media/axis-id.webp", alt: "My AXIS Elite card", width: 800, height: 1276 },
+      { src: "/media/axis-card-back.webp", alt: "The back of the AXIS card: Artificial X-factor Intelligence Solutions", width: 800, height: 1283 },
+    ],
   },
 ]
