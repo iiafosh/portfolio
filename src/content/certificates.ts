@@ -15,7 +15,7 @@ export const certificates: Certificate[] = [
     date: "2026-10",
     dateLabel: "17 Oct 2026",
     line: "For helping run the ICPC HUE community and competing as team 2MA in the ECPC 2026 qualifications.",
-    image: { src: cert("icpc-hue"), alt: "ICPC HUE certificate of appreciation for Mostafa Kmal", width: 1600, height: 1113 },
+    image: { src: cert("icpc-hue"), alt: "ICPC HUE certificate of appreciation for Mostafa Kmal", width: 1600, height: 1130 },
     related: [
       { label: "ICPC HUE", href: "/community?c=icpc-hue" },
       { label: "#1 at Horus", href: "/achievements?a=ecpc-2026" },
@@ -33,7 +33,7 @@ export const certificates: Certificate[] = [
       src: cert("math-ai-conference"),
       alt: "Certificate of attendance, second Conference on Mathematics, AI and Their Applications",
       width: 1600,
-      height: 1129,
+      height: 1124,
     },
   },
   {
@@ -80,7 +80,7 @@ export const certificates: Certificate[] = [
       src: cert("axis-intro-ai"),
       alt: "Certificate of completion for the AXIS Introduction to AI workshop, From Magic to Logic",
       width: 1600,
-      height: 1077,
+      height: 1112,
     },
     related: [{ label: "AXIS", href: "/community?c=axis" }],
   },
@@ -90,7 +90,7 @@ export const certificates: Certificate[] = [
     kind: "appreciation",
     issuer: "AXIS · Horus University",
     line: "For effort, dedication and active participation as a member of the AXIS team.",
-    image: { src: cert("axis-appreciation"), alt: "AXIS certificate of appreciation", width: 1600, height: 992 },
+    image: { src: cert("axis-appreciation"), alt: "AXIS certificate of appreciation", width: 1600, height: 1128 },
     related: [{ label: "AXIS", href: "/community?c=axis" }],
   },
 ]

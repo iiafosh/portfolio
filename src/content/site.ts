@@ -25,8 +25,7 @@ export const site = {
   email: "mk1440165@gmail.com",
   availability: "Open to internships & freelance",
   avatar: "/media/avatar.webp",
-  // The banner across the top of the home page (1600×560). To swap it, point src
-  // at another file: /media/cover-hue.webp is the Horus University folder version.
+  // The banner across the top of the home page (1600×560).
   cover: {
     src: "/media/cover.webp",
     alt: "Mostafa Kmal — AI & Informatics (Robotics) at Horus University: 1st place at GENOVATE, Head of AI at Microsoft Campus Club, fosh&fish 1.1, #1 at Horus in ECPC 2026",

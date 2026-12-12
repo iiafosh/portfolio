@@ -31,7 +31,7 @@ export const communities: Community[] = [
     links: [],
     strap: "#22c55e",
     photos: [
-      { src: "/media/mcc-hue-id.webp", alt: "My Microsoft Campus Club HUE badge, Head AI", width: 800, height: 1133 },
+      { src: "/media/mcc-hue-id.webp", alt: "My Microsoft Campus Club HUE badge, Head AI", width: 800, height: 1184 },
       { src: "/media/mcc-hue-shirt.webp", alt: "The team T-shirt the club gave out", width: 800, height: 800 },
     ],
   },
@@ -68,7 +68,7 @@ export const communities: Community[] = [
       { label: "Committee & contestant", href: "/media/certificates/icpc-hue.webp", kind: "certificate" },
     ],
     photos: [
-      { src: "/media/ecpc-badge.webp", alt: "My ECPC 2026 contestant badge, team 2MA, Horus University", width: 800, height: 1135 },
+      { src: "/media/ecpc-badge.webp", alt: "My ECPC 2026 contestant badge, team 2MA, Horus University", width: 800, height: 1140 },
     ],
     strap: "#3b82f6",
   },
