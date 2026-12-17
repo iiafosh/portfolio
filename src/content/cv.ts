@@ -38,6 +38,17 @@ export const cv = {
   ] satisfies CvEntry[],
   awards: [
     {
+      lead: "2nd Place, Robotics Department",
+      text: " — HUE AI & Informatics Projects Exhibition with fosh&fish, in a team of three.",
+      date: "Dec 2026",
+    },
+    {
+      lead: "1st Place",
+      link: { label: "GENOVATE Hackathon", href: `${site.url}/hackathons#genovate-2026` },
+      text: ", EdTech track with bataa.app — 46,000 EGP prize after a month of mentoring at Creativa Alexandria.",
+      date: "Nov 2026",
+    },
+    {
       lead: "3rd Place",
       link: {
         label: "Green Loop Competition",
@@ -68,6 +79,23 @@ export const cv = {
         "Rebuilt the Virtual Fisher Discord bot as a full game: 20 fish, 21 rods, 17 boats, 8 baits and 7 biomes balanced against the bot's data; ships to Web, Windows, Linux and Android.",
         "Built a scripted Blender art pipeline, headless simulation tests for mechanics and balance, and an automated trailer pipeline; open source under MIT.",
         "Live at version 1.1 with accounts, cloud saves, a leaderboard and a weekly Fishing Derby; named one of the best of 300 submissions in Loadout's AI Game Jam by its founder.",
+      ],
+    },
+    {
+      title: "Sheepdog Herding Game, 72-Hour AI Game Jam",
+      link: { label: "Moo Valley", href: "https://afosh.itch.io/moo-valley" },
+      date: "Dec 2026",
+      bullets: [
+        "Solo entry for the Ultimate AI-Powered Game Jam #9 on itch.io: as a sheepdog, guide a panicking herd of cows down the valley before the storm breaks; built in JavaScript and HTML5 Canvas with AI writing the code from my design.",
+      ],
+    },
+    {
+      title: "AI Mentor You Learn by Doing With",
+      link: { label: "bataa", href: "https://bataa.app" },
+      date: "Nov 2026",
+      bullets: [
+        "Built the web app and landing page at bataa.app in React and Vite (interactive demos, the browsable pitch deck, learning paths) and the AI assistant in the mobile app.",
+        "Won 1st Place and 46,000 EGP in GENOVATE's EdTech track in a team of three.",
       ],
     },
     {
@@ -106,13 +134,19 @@ export const cv = {
     },
   ] satisfies CvEntry[],
   skills: [
-    { label: "Languages", items: "Python, C++, TypeScript, GDScript, Supabase" },
-    { label: "AI & Data", items: "scikit-learn, Pandas, Matplotlib, Random Forest, Gemini API, Computer Vision (YOLO)" },
+    { label: "Languages", items: "Python, C++, TypeScript, JavaScript, GDScript" },
+    { label: "AI & Data", items: "scikit-learn, Pandas, Matplotlib, Random Forest, Gemini & OpenAI APIs, Ollama, Computer Vision (YOLO)" },
     { label: "Hardware & IoT", items: "ESP32 (XIAO ESP32-C6), Arduino IDE, LoRa, MPU6050, MAX30100, GPS modules" },
     { label: "Games & 3D", items: "Godot 4, Blender, game balancing, multi-platform export" },
-    { label: "Web & Tools", items: "React, Next.js, Vite, Tailwind CSS, CustomTkinter, Git & GitHub, GitHub Actions" },
+    { label: "Web & Tools", items: "React, Next.js, Vite, Tailwind CSS, Supabase, CustomTkinter, Git & GitHub, GitHub Actions" },
   ],
   community: [
+    {
+      lead: "Head of AI,",
+      link: { label: "Microsoft Campus Club – HUE", href: `${site.url}/community` },
+      text: " — planning and teaching the club's five-session AI Engineering season, from how chatbots work to building an AI app.",
+      date: "Nov 2026 – Present",
+    },
     {
       lead: "Head of HR and Contestant,",
       link: { label: "ICPC HUE", href: "https://icpchue.com" },
